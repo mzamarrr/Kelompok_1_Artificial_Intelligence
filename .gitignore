@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Environment Variables (PENTING: Jangan upload API Key ke GitHub)
+.env
+
+# Database lokal
+*.db
+*.sqlite3
+apotek.db
+
+# Data & AI Vector Store (File besar tidak perlu di-push)
+vector_store/
+data/
+
+# OS Files
+.DS_Store
+Thumbs.db

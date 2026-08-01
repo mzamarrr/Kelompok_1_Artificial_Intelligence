@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apotek AI & Ahli Gizi</title>
+    
+    <!-- Google Fonts untuk Tipografi Modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Ikon (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Bagian Kiri: Manajemen Inventori -->
+        <main class="inventory-section">
+            <header class="glass-header">
+                <div>
+                    <h1>Apotek <span>Nusantara</span></h1>
+                    <p>Sistem Manajemen Cerdas Terintegrasi AI</p>
+                </div>
+                <button id="btnTambahObat" class="btn-primary">
+                    <i class="ph ph-plus"></i> Tambah Obat
+                </button>
+            </header>
+
+            <div class="table-container glass-panel">
+                <table id="obatTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama Obat / Produk</th>
+                            <th>Kategori</th>
+                            <th>Stok</th>
+                            <th>Harga (Rp)</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="obatTableBody">
+                        <!-- Data obat akan di-render di sini oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Bagian Kanan: Chatbot Asisten Gizi AI -->
+        <aside class="ai-section glass-panel">
+            <div class="chat-header">
+                <div class="ai-avatar">
+                    <i class="ph-fill ph-robot"></i>
+                </div>
+                <div>
+                    <h2>Asisten AI Gizi</h2>
+                    <p class="status">Online & Siap Membantu</p>
+                </div>
+            </div>
+            
+            <div class="chat-box" id="chatBox">
+                <!-- Pesan pembuka -->
+                <div class="message ai-message">
+                    <p>Halo! Saya asisten AI pintar yang dilatih dari dokumen gizi resmi. Ada yang bisa saya bantu atau hitungkan hari ini? ✨</p>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Tanya dosis atau gizi daging 0.5 kg..." autocomplete="off">
+                <button id="btnSendChat" class="btn-icon">
+                    <i class="ph-fill ph-paper-plane-right"></i>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal Form Tambah/Edit Obat -->
+    <div class="modal-overlay" id="modalObat">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 id="modalTitle">Tambah Obat Baru</h3>
+                <button id="btnCloseModal" class="btn-close"><i class="ph ph-x"></i></button>
+            </div>
+            <form id="formObat">
+                <input type="hidden" id="obatId">
+                <div class="form-group">
+                    <label>Nama Obat</label>
+                    <input type="text" id="inputNama" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <select id="inputKategori" required>
+                            <option value="Vitamin">Vitamin</option>
+                            <option value="Antibiotik">Antibiotik</option>
+                            <option value="Analgesik">Analgesik</option>
+                            <option value="Bahan Pangan">Bahan Pangan / Gizi</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Stok</label>
+                        <input type="number" id="inputStok" min="0" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Harga (Rp)</label>
+                    <input type="number" id="inputHarga" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi Khasiat / Note</label>
+                    <textarea id="inputDeskripsi" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary full-width">Simpan Data</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
