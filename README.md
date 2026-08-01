@@ -51,7 +51,7 @@ GOOGLE_API_KEY="AIzaSy_masukkan_api_key_disini"
 Pastikan Anda sudah meletakkan dokumen PDF tentang gizi ke dalam folder `data/` dengan nama `data_gizi_resmi.pdf`. 
 Lalu jalankan file ini untuk melatih AI agar mengenali isi PDF tersebut:
 ```bash
-python ingest.py
+python -m app.ingest
 ```
 *(Tunggu hingga proses selesai dan muncul folder vector_store)*
 
@@ -60,7 +60,7 @@ python ingest.py
 ## 💻 Cara Menjalankan Aplikasi
 Setelah semua siap, jalankan server dengan perintah:
 ```bash
-uvicorn main:app --reload
+uvicorn app.main:app --reload
 ```
 
 Aplikasi bisa langsung dibuka di browser melalui link berikut:

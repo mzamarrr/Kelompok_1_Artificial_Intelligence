@@ -5,8 +5,11 @@ from sqlalchemy.orm import Session
 from typing import List
 from pydantic import BaseModel
 
-import models, schemas, crud, rag
-from database import engine, get_db
+import app.models as models
+import app.schemas as schemas
+import app.crud as crud
+import app.rag as rag
+from app.database import engine, get_db
 
 # Membuat seluruh tabel di SQLite berdasarkan models.py
 models.Base.metadata.create_all(bind=engine)

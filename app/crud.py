@@ -1,5 +1,6 @@
 from sqlalchemy.orm import Session
-import models, schemas
+import app.models as models
+import app.schemas as schemas
 
 def get_obat(db: Session, obat_id: int):
     return db.query(models.Obat).filter(models.Obat.id == obat_id).first()
